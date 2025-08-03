@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title> to อิงฟ้า</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ffffff, #f7f7f7);
+      font-family: 'Itim', cursive;
+      overflow: hidden;
+    }
+
+    .card {
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #C89FC9;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px #ddd;
+    }
+
+    p {
+      font-size: 22px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* ดอกไม้โปรยลงมา */
+    .flower {
+      position: fixed;
+      top: -50px;
+      width: 40px;
+      height: 40px;
+      background-image: url('https://cdn.pixabay.com/photo/2016/03/31/19/14/flower-1297450_1280.png');
+      background-size: cover;
+      animation: fall linear infinite;
+      z-index: 0;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1></h1>
+    <div class="image-container">
+        <img src="pp.png" alt="เจ้าหญิง" style="width:300px; border-radius:20px;">
+      </div>
+    <p> to อิงฟ้า</p>
+    <p>หวัดดีคับมึง เปิดเทอมนี้ขอให้มึงมีความสุขกับชีวิตมหาลัยนะ<br>
+    ตั้งใจเรียน แล้วก็ขอให้มึงเรียนเข้าใจทุกอย่างที่อาจาร์ยสอน ขอให้มึงเจอเพื่อนดีๆนะ<br>
+    มีแต่คนรักมึง แล้วอย่าลืมคิดถึงกุด้วยล่ะเพื่อนรักของกุ</p>
+    <p>รักมึงเสมอ 💖
+  </div>
+
+  <!-- ดอกไม้หลายดอก -->
+  <script>
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = 5 + Math.random() * 5 + "s";
+      flower.style.opacity = Math.random() * 0.6 + 0.4;
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 10000);
+    }
+
+    setInterval(createFlower, 400);
+  </script>
+
+</body>
+</html>
